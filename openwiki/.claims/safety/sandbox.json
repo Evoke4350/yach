@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:84eb281750e7c397159f815924fbe6462fe39ff99203cffb8536594a6b8aa293",
+  "pageVersion": "sha256:eb88419a4b18bf762706a15ebde73be6db42979fc9a8d38b750418d33dd31758",
   "claims": [
     {
       "id": "claim_543a8820c59f4185bf145e0dd4571930",
@@ -103,10 +103,24 @@
           "version": "repo-lines-v1:sha256:1782a4ca31a857d5efebddf27993dbfc2d1f4b1b4934495665cce9850d7c76ec:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzMxNGRkZDY3NmViNjkyYTE3MzZiOTZmYWZlY2VjY2M1MDU0ZDJiZWZmNTVkZjBkZTc0NDM1NzUzOWM5OTY1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDcwMTQ5ZTA2OWFkNjdlY2NmNDczNjQ2ZmYxYzc1MDA1MGQzMjlkMTEwMDE4ZGM1NzY2ODc4ZWFmYTFkNjA3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTRiZDMxYzFmYzUwMzBkZTI0ZjVkNTY2NmNkZDZmMGYxODdhODc1NzZiY2Q0M2Q4YzliMzQ2Y2ZiYzVkYmE5NSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_fd91fe7a2aa04b708fff8f98e6b75c22",
+      "statement": "Files changed by bash commands (sandboxed or on the host) are not recorded in the turn's Checkpoint and are not reversed by /undo; an approved bash call only increments Checkpoint.commands, which /undo uses to report that shell commands ran and were not undone, while only write_file and edit_file are snapshotted.",
+      "evidence": [
+        {
+          "resource": "repo://yach.py#L1159-L1167",
+          "version": "repo-lines-v1:sha256:f6fe8184f512f9ecc5d5767aee8bafce77401f70a7d0636047087fe5e5cbe5a1:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmVjMTEzMzNiOTBkYTA1OTc0OTViZmI0NWMwNThlNDI1YTk0ODM4MGE2MzFjY2YxNjBjNjlkOTI3ZjNiYWMyMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDVjOWFiZTMyNzg4NGVlOGVlNmY2MDA5YjgxMzU2MWRhZWFhYmFlYjk4MjFmNmMwNDdjMTk4NGE0MjI4NmYwYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzVlMzNkMjlhMzczNzNkODUwOGUwYzczOGEwNTA0YTJhZjM4MjYwMTA2MjZlN2M4NzdmOTUwMTFmY2U4NWMyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDk5YmQzOWYxYzg3ZGUwZWYwYmI1N2E5NDIxZjY2MGY5OTZmNDZkM2NmZDg4ZGIyZjJhNWJmYTZiODVhYjliNiJ9"
+        },
+        {
+          "resource": "repo://yach.py#L1216-L1221",
+          "version": "repo-lines-v1:sha256:7fd38bbda0090693324a21780c0cd1bf841538032ed908a158f33b4cd87b9edb:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTJmOTY5Zjk4YzQwZmNjMjcyYTJkYzExZTY5YWZjNGNmYTUzMjY0OTIwYjQ0NjYyMjFmZDM1ZGNmYWUyYTgwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODYyYmVmNWUxODA3NzVjZTEwYTljODlhNmViYTQ4NGNlOTA2MzM2YjUxMWI2NzRlOTI2Y2E1MGZiMzgzZDJmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWE0YTVlMmY4MTQ5NDA0MjM2NjA1NDRkMWJiNDk3YzIwMzY1NzUzNjY0MGRmYzliN2M2NzEzN2Q1ZjliNDAxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWU4MjM4OGZhMWM1MDg1MjI1ZTcwNjE2ZDlhZTJmM2FlMDRhZGFkZjMyY2VmNDUzYjEwODIxZmRjN2I0YmQ1MSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-07T00:49:17.948Z"
+    "at": "2026-12-25T21:52:49.315Z"
   }
 }

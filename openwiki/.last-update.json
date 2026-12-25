@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-11-10T01:28:10.871Z",
+  "updatedAt": "2026-12-25T21:54:20.152Z",
   "command": "update",
-  "gitHead": "435f919fc8e012ae0c4f08036a24679db17090f8",
-  "model": "host-agent/claude",
+  "gitHead": "15d1d1b63055f1e035fda6906952092c5be6ccd2",
+  "model": "claude-opus-5-5",
   "status": "complete",
   "language": "en"
 }

@@ -5,11 +5,11 @@ description: How YACH decides whether a tool call may run, covering ask, auto an
 tags: [permissions, approvals, auto-mode, dcg, security]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-07T00:49:17.948Z
+    at: 2026-12-25T21:52:49.315Z
 sources:
   - id: openwiki-source-d3fe2c58a00acb98c6319084
     resource: repo://yach.py
-generated: { by: "claude-code", at: "2026-11-07T00:49:17.948Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-25T21:52:49.315Z" }
 ---
 
 # Approvals, auto mode and dcg
@@ -48,6 +48,19 @@ model receives, so the model can adjust instead of retrying blindly.
 The mode can be changed mid-session with `/approval`; "always" answers are not
 saved with the session.
 
+## Approval and `/undo`
+
+Approval happens before anything is recorded for undo. Only after `allow`
+returns true does `Agent.run_tool` snapshot the target of a `write_file` or
+`edit_file` call; a denied call records nothing. Approved file-tool changes
+can therefore be put back with `/undo`, which makes auto-approving routine
+edits a recoverable choice.
+
+Shell commands are different: for `bash`, the checkpoint only counts the
+command, and `/undo` does not reverse anything it changed. For `bash`, the
+approval decision (with dcg in front of it) is the main safeguard. See
+[Undo and checkpoints](undo.md).
+
 ## The reviewer (auto mode)
 
 `Agent.review` gathers context and calls `review_action`, which sends one
@@ -67,7 +80,9 @@ request to `REVIEW_MODEL` (`claude-sonnet-5-5`) with:
 - **The user's last three plain-string messages**, each cut to 2,000
   characters. Tool output, the agent's own text, and `!` shell output (stored
   as block lists) are excluded on purpose, so injected content in a file or
-  webpage can't argue for its own approval.
+  webpage can't argue for its own approval. The note `Agent.undo` appends to
+  history after a `/undo` is also stored as a block list, so the reviewer
+  never reads it as a user request (see [Undo and checkpoints](undo.md)).
 - **The action** from `describe_action`: the command, the path plus up to
   4,000 characters of contents, both sides of an edit (marked "every
   occurrence" for `replace_all`), or the out-of-project read target.
@@ -104,4 +119,5 @@ diff approved is the change written.
 
 - [Tool surface](../tools/tool-surface.md)
 - [Docker sandbox and command execution](sandbox.md)
+- [Undo and checkpoints](undo.md)
 - [Terminal interface and CLI](../interface/repl-and-cli.md)

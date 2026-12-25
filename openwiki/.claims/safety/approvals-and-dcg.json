@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f63bc2c844c454a6b5d9cfaddd9e0760dc8b9a38e51b30bc0ee5fc7faca26c86",
+  "pageVersion": "sha256:f53499414a1e0225de5d678f4e398a7951bfdf03ebaf8b44d4154818c6c19cef",
   "claims": [
     {
       "id": "claim_5e2ef0602f8d45d29afea1d1fad84985",
@@ -45,7 +45,7 @@
       "statement": "The reviewer only sees the user's last three plain-string messages (truncated to 2000 chars), never tool output, agent text, or block-list shell output, so injected content cannot argue for its own approval.",
       "evidence": [
         {
-          "resource": "repo://yach.py#L996-L1001",
+          "resource": "repo://yach.py#L1067-L1072",
           "version": "repo-lines-v1:sha256:258fd2b8455d4783907e7172d896104af6e472d9e0d89c6b1e36810740b51a97:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzFmMDM2Yzk2MjRhOWUzOGNiMTJmMjlhMGFlZDhkYTUwZTkyZmJjMWMzZGE5NTFkNDQxZmU0MmQxNGE2NjVkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWIxNjhkNTJiZWNmMmM2ZmE2Y2YxMmU0Njc0NzM3ZjJiZDIyYjllNTVlZTcyZDQzMTcxYzBjNDQ1YjBjY2ZhNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2Q1MDk3NjNiM2VjZDUzYzMyMDg3YzU1YmQ5M2JlMWVmYThiMzljMGRjNGE5NjY3ZjNkMTVkMTMyYmEzNWUxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmJmZGU0NzQxNjAyN2FiZjM1OWY3ZTM3ZjU5MjUwMzZkYzViNjg0NDg0N2QzYTU1M2UxYTdlOGIzNGI5MzUwOCJ9"
         }
       ]
@@ -73,7 +73,7 @@
       "statement": "The approval system fails closed: a reviewer stop other than end_turn or a reviewer error yields 'ask', EOF at a prompt denies, and dcg failures (missing binary, timeout, bad JSON) are treated as a flag.",
       "evidence": [
         {
-          "resource": "repo://yach.py#L1002-L1005",
+          "resource": "repo://yach.py#L1073-L1076",
           "version": "repo-lines-v1:sha256:f88726cb80a9b7392dd1436c5c87a0e7b36fdb40d04c8974341b55ef6f1dfc89:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjU2OWNiMDkyODBlZTA3ODE5NDVlNDhkNDA0MWJkMmRmYWFlNjkxYWQyZWFiZjVkM2NiYTA4NDZjNzIxNmNhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjJmY2VmNTRiZGMyNmU4ZDIyYjA1YTNiZDRhOWE1YTBmNTgwYTk0NWQ4MDI2ODYwZGQ2N2VlMDY3YmU0MDk4OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGM0MzBlYWU3YmFmMTZjZDU4MWZjNzUxMmM3ZTc5ZjdlYTMzNGU4MjY3ZDRjN2RhMzU1MTBiZDMzZGM0YzViYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTQ0YzdhYzM1OTIwNGViM2JhYzZmNGQ0MTdmODdhMzk3MDI0MTVhOTBhNTQxYmU0ZjY1ODg4ZTdjYjcxMGJkZCJ9"
         },
         {
@@ -119,10 +119,48 @@
           "version": "repo-lines-v1:sha256:6e3dff85304502e28ec91220f4829c5f3ac6f45993607734c552f624fa0a9e53:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyODg2OWJkMTlkOWVjMDRiYzU1MDAxMjk1NmU2YWNlNWExNTBkMjc4ZDA1ZjliODQzZWJkODY1N2U2OTJhNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0NjUzMzRjYzc5YTJkMjNiNzJiMGRiMjAzOTgxNjAwM2U4MTFhODMzNjI2YWYwMzY5NWNmMTk1NjA2ZDViZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ZjkzMDgzYzE5NzEyMWI5ODI3MDBiYThhZmFiZDE3MjJjZjFkM2U3NDA0NTA5ZTgwZWZhMjcyNDdmNjJmMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2Zjc4NGZiOGRkYzZiNmY1M2M0MmY4ODU5OGY1YzI2ZDdlNTkwMDZjMzE5YjlmNmJiMDY5Mjg4MjNjZjhlYTQifQ"
         }
       ]
+    },
+    {
+      "id": "claim_a1dcebc49fb54ce4b04bc7330e41a06a",
+      "statement": "The note Agent.undo appends to history after restoring files is stored as a block-list user message, so Agent.review, which only collects plain-string user messages, never passes it to the reviewer as a user request.",
+      "evidence": [
+        {
+          "resource": "repo://yach.py#L1067-L1078",
+          "version": "repo-lines-v1:sha256:82e0fc1405aa27d1c3a35acc0659c5ce81d1d657b02018bf25e8e8f2700c49a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZjAzNmM5NjI0YTllMzhjYjEyZjI5YTBhZWQ4ZGE1MGU5MmZiYzFjM2RhOTUxZDQ0MWZlNDJkMTRhNjY1ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiYWJiZTU1NmNhYTIzZDQyYmRiZjc4ZDY4NTEwMjlhOGNiMDkxNDMwOTZmOGE1MDdjODA3ZWRkYWFlOGRhNGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkNTA5NzYzYjNlY2Q1M2MzMjA4N2M1NWJkOTNiZTFlZmE4YjM5YzBkYzRhOTY2N2YzZDE1ZDEzMmJhMzVlMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2NDM2MWEwNGU4ZGIxNzEwZTA4ZGIxYzg0ZDZhN2U5MWYxODc3MzE4NDI5MGU5YWU3MDZiYTM4YTliMzk2MjMifQ"
+        },
+        {
+          "resource": "repo://yach.py#L1225-L1233",
+          "version": "repo-lines-v1:sha256:870e741e80b8ce3355985bf0b7dd20fd6dba84a8765b9251bce521f2eb03da23:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJhMWZmMDNjNDIwNWYyNDYwYjk4YjBhOWM2NjAxZWYyNDE5MDYzZGY1YTM2MWEyYmQ1ZWQwMDMyOWYyMjU5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgwZjM1MDY5MGQzNWQ1YjU1M2U1NTZkYWZmN2I4MGI5Y2ZhMWM5NTQ1MDU4NDliY2VhNDkwZjkwOGIyNjc4ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWU4MjM4OGZhMWM1MDg1MjI1ZTcwNjE2ZDlhZTJmM2FlMDRhZGFkZjMyY2VmNDUzYjEwODIxZmRjN2I0YmQ1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Y2M2U3ZDYyZWRjMDBjMTU1ZTkwZmU4MWE3OGUyMjYwOTRjODAxMTNmOGI3YmNlN2I1YTJhMWRlNjYzYzkyZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2cdc48207f9641a7ad1f9fad0c00e889",
+      "statement": "Agent.run_tool calls Permissions.allow before snapshotting write_file/edit_file targets for undo, so denied calls record nothing and only approved, successful file-tool changes can be reverted by /undo.",
+      "evidence": [
+        {
+          "resource": "repo://yach.py#L1153-L1168",
+          "version": "repo-lines-v1:sha256:6db640e9e113ac9aef6db1782439c4b289279b796233f30028296d2ce2b78a7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhMWEzMjQ5NDA5NjlmN2RjZmNmYTNkZjA4NWJlNzM0ZTI4N2NmYTdlMzc3OTg3ODhjYjBlMTYwNTU3MDU0NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NzgwNWMzZmU3YWM2MzA3NGY2OWNkYjI1YjlhY2Q3YTg2NzkyZGZlNTQwODE4YWM0Zjg3NjRiNDllN2QxNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwOTdkZWIzOGUyMzY4ODM4ODkzYjA1NGE2ODJiZTU2MDQzNWU1YjQ3NDg0NGYyNmJmMmFiYTAyZjNjZmRhN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0MTY0OGUzNjM0MzUwYzU2M2E3YjUxNGYxNDAyNjY1NWZiZjU0MTI2MjRiZDlhNmEwZGE3NTQ2ZGYwMTAxZWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_888a429d05434b01b64733e548c59164",
+      "statement": "For bash calls the checkpoint only increments a command counter; /undo does not reverse shell command effects and only warns how many commands ran, so approval (with dcg) is the main safeguard for bash.",
+      "evidence": [
+        {
+          "resource": "repo://yach.py#L1158-L1160",
+          "version": "repo-lines-v1:sha256:c9765e18b1cfc460589e5f50dc61553b0a89742c6612dea4355ef3540a4e9444:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjU2OWNiMDkyODBlZTA3ODE5NDVlNDhkNDA0MWJkMmRmYWFlNjkxYWQyZWFiZjVkM2NiYTA4NDZjNzIxNmNhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzFiMjZmMWYwNmM1YjAzMzM1MzAyYzM1ZjBjNGJiNDA5M2MyNDMzMjg2ZDg0MGFkMzVhZTJhOWMyYTEzZDNhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjJhMjBjZmQxZTMzZGE1ZGVhMWQ4Njc0ODVjMjMwZTc3ZTEwZTNhYTc1OWI5Y2M0OWQ5MDljY2NmYjk2OTUxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWVjOTQyYzcwYjEwZGRhOTNjZTZkN2RlZTlkM2Q1NWRiYzA2YzA4YTMwMTNhZDk5ZmE5YTA0Y2QwNTAwZDg0NyJ9"
+        },
+        {
+          "resource": "repo://yach.py#L1218-L1224",
+          "version": "repo-lines-v1:sha256:c7e4b93ffc5e095348ffcf9d472a1294ad4cba025880e86dd0b11b147c86723e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTU0YTNhNGU1NDliZDJjYmIyYzE4ZDcxY2U1YzU1ODc1MDc2NWEwMjA0NmU0NDRkNjZiMDcxODdjYmQ1YTA5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2EwZDhiZjkxYjUwN2Y0MjRmNWIzYjRjYWU1YTQ4MTRiOTNhMjNkOGZmNWI0MWMwZjczMTkyZGI5MGM1NTE0ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2EzMGE3NzBiNTU0MDY1MmViOTM3OTEzMDhlNWY3M2E3YTU5NzU0OGM4YmQ2NjViNmUzZmVkZWI3MzZkYmM0MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTExMDA1MzI1ZDNjZGNmNjJjNDE0OGJlMjIzODg0YTdkNjQ4NzYwZmEzZWM2YWY4OTEyMWZiNmQxYTBmNThhNSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-07T00:49:17.948Z"
+    "at": "2026-12-25T21:52:49.315Z"
   }
 }
