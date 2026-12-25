@@ -2,8 +2,15 @@ name: OpenWiki Update
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 8 * * *"
+  push:
+    branches: [main]
+    # Merging the wiki's own pull request must not start another run.
+    paths-ignore:
+      - "openwiki/**"
+      - "docs/openwiki-visualizer/**"
+      - "AGENTS.md"
+      - "CLAUDE.md"
+      - ".github/workflows/openwiki-update.yml"
 
 permissions:
   contents: write
@@ -75,7 +82,7 @@ jobs:
 
             When the result is `failure`, this PR intentionally preserves only the
             pages completed before the failure. Merge it to make that progress the
-            baseline for the next scheduled run.
+            baseline for the next run.
 
       - name: Annotate OpenWiki update pull request
         if: ${{ !cancelled() && steps.create-pr.outputs.pull-request-url != '' }}
