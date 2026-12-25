@@ -1,15 +1,15 @@
 ---
 type: safety
 title: Docker sandbox and command execution
-description: How YACH runs the model's shell commands, on the host or in a hardened throwaway Docker container, including timeouts, process-group cleanup, the read-only .git mount, custom images, and what the sandbox does not protect.
+description: How YACH runs the model's shell commands, on the host or in a hardened throwaway Docker container, including timeouts, process-group cleanup, the read-only .git mount, custom images, and what the sandbox does not protect (including that /undo does not reverse shell changes).
 tags: [sandbox, docker, bash, process-management, security]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-07T00:49:17.948Z
+    at: 2026-12-25T21:52:49.315Z
 sources:
   - id: openwiki-source-d3fe2c58a00acb98c6319084
     resource: repo://yach.py
-generated: { by: "claude-code", at: "2026-11-07T00:49:17.948Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-25T21:52:49.315Z" }
 ---
 
 # Docker sandbox and command execution
@@ -102,6 +102,13 @@ rebuild and unchanged ones are reused.
 - **The project itself.** It is mounted read-write, so the model can still
   change or delete project files, including build scripts the user will run
   later on the host.
+- **Undo for shell changes.** Files that `bash` changes inside the mounted
+  project, whether the command ran in the sandbox or on the host, are not
+  recorded in the turn's `Checkpoint` and are not reversed by `/undo`. An
+  approved `bash` call only increments the checkpoint's `commands` count, so
+  `/undo` can report that shell commands ran but not undo what they did. Only
+  `write_file` and `edit_file` changes are snapshotted
+  ([Undo and checkpoints](undo.md)).
 - **Remote systems,** when the network is on: pushes, uploads and API calls
   still work. Approvals and dcg apply to sandboxed commands exactly as on the
   host ([Approvals, auto mode and dcg](approvals-and-dcg.md)).
@@ -114,3 +121,5 @@ With the sandbox on, `resolve()` also confines the host-side file tools
 
 - [Approvals, auto mode and dcg](approvals-and-dcg.md)
 - [Tool surface](../tools/tool-surface.md)
+- [Undo and checkpoints](undo.md)
+- [Terminal interface and CLI](../interface/repl-and-cli.md)
